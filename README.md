@@ -1,112 +1,123 @@
 # Digital Footprint Profiler & Smart Content Advisor
 
-🔗 **GitHub Repository:**  
-https://github.com/Kalpesh47d/Digital-Footprint-Profiler-and-Smart-Content-Advisor
+An AI-powered analytics application that collects social-media content, streams it through a data pipeline and presents sentiment, trend, engagement and content insights through an interactive dashboard.
 
----
+## Overview
 
-## 📌 Project Overview
-The **Digital Footprint Profiler & Smart Content Advisor** is an AI-powered analytics system designed to scrape, analyze, and visualize social media content from multiple platforms.
+The system collects public content from X, Reddit and Instagram, sends records through Apache Kafka, stores processed data in MongoDB and uses Google Gemini to analyse content and generate recommendations. Results are explored through a Streamlit dashboard.
 
-The application collects data from **X, Reddit, and Instagram**, processes it through a scalable streaming pipeline, applies **LLM-based analysis**, and presents insights via an interactive dashboard built with Streamlit.
+## Key features
 
----
+- Automated social-media data collection with Selenium
+- Streaming ingestion with Apache Kafka producers and consumers
+- Structured and unstructured data storage in MongoDB
+- LLM-assisted sentiment, trend and engagement analysis
+- Content recommendations based on analysed activity
+- Interactive Streamlit visualisations
+- Docker-based setup for supporting services
 
-## 🚀 Key Features
-- 🔍 Automated scraping of social media data using **Selenium**
-- 🧠 Content analysis using **Large Language Models (LLMs)**
-- 📊 Sentiment, trend, and engagement analysis
-- 🧩 Real-time data ingestion using **Apache Kafka**
-- 🗄️ Storage of structured and unstructured data in **MongoDB**
-- 📈 Interactive data visualization using **Streamlit**
-- 🐳 Containerized deployment with **Docker**
+## Architecture
 
----
+```text
+X / Reddit / Instagram
+          ↓
+Selenium collectors
+          ↓
+Kafka producers
+          ↓
+Kafka topic
+          ↓
+Kafka consumer
+          ↓
+MongoDB
+          ↓
+Gemini-based analysis
+          ↓
+Streamlit dashboard
+```
 
-## 🛠️ Tech Stack
-- **Programming Language:** Python  
-- **Web Scraping:** Selenium  
-- **Streaming Platform:** Apache Kafka  
-- **Database:** MongoDB  
-- **AI/NLP:** Large Language Models (LLMs)  
-- **Dashboard:** Streamlit  
-- **Containerization:** Docker  
+## Tech stack
 
----
+| Area | Technology |
+| --- | --- |
+| Language | Python |
+| Data collection | Selenium |
+| Streaming | Apache Kafka |
+| Database | MongoDB |
+| AI analysis | Google Gemini |
+| Dashboard | Streamlit, Plotly |
+| Deployment support | Docker |
 
-## ⚙️ System Workflow
-- Social media data is scraped from X, Reddit, and Instagram
-- Scraped data is streamed using Kafka producers
-- Kafka consumers store processed data in MongoDB
-- LLMs analyze content for insights and recommendations
-- Results are displayed through a Streamlit dashboard
+## Dashboard
 
----
+The dashboard includes views for:
 
-## 📷  Results
+- Overview and activity patterns
+- User activity analysis
+- Sentiment analysis
+- Smart content recommendations
 
-### 🔹 Page 1
-![Home/ Overview](Results/17057.jpg)
+Screenshots are available in the [`Results`](Results/) folder.
 
-### 🔹 Page 2
-![User Activity Analysis](Results/17058.jpg)
+## Getting started
 
-### 🔹 Page 3
-![Sentiment Analysis](Results/17059.jpg)
+### Prerequisites
 
-### 🔹 Page 4
-![Content Advisor](Results/17060.jpg)
----
+- Python 3.10 or later
+- Docker and Docker Compose
+- A Google Gemini API key
 
-## ⚙️ Installation & Setup
+### Installation
 
-- Clone the repository
 ```bash
 git clone https://github.com/Kalpesh47d/Digital-Footprint-Profiler-and-Smart-Content-Advisor.git
 cd Digital-Footprint-Profiler-and-Smart-Content-Advisor
-```
-
-
-## ⚙️ Install required dependencies
-
-```bash
 pip install -r requirements.txt
 ```
 
-## Start Kafka and MongoDB using Docker
+Create a `.env` file in the project root:
+
+```env
+GEMINI_API_KEY=your_gemini_api_key_here
+KAFKA_BOOTSTRAP_SERVERS=localhost:9092
+KAFKA_TOPIC=social_media_stream
+MONGODB_URI=mongodb://localhost:27017
+MONGODB_DATABASE=digital_footprint_db
+```
+
+Never commit a real API key or your `.env` file to GitHub.
+
+### Start supporting services
 
 ```bash
 docker compose up -d
 ```
 
-## Run the Streamlit 
+### Run the dashboard
 
 ```bash
 streamlit run analysis.py
 ```
 
-## 🔐 Environment Variables (.env Setup)
+## My contribution
 
-This project uses external services such as Google Gemini API, Kafka, and MongoDB.
-The .env file is not included in the repository for security reasons.
+<!-- Add only verified details before publishing: which collectors, pipeline components, analysis features or dashboard pages Kalpesh personally built. -->
 
-Create a .env file in the project root
-```bash
-touch .env
-```
+## Results and scale
 
-Add the following variables to .env
-```bash
-# Google Gemini API Key
-GEMINI_API_KEY=your_gemini_api_key_here
+<!-- Add verified figures before publishing, such as records processed, platforms covered, dashboard views or example insights. Do not publish estimates as measured results. -->
 
-# Kafka Configuration
-KAFKA_BOOTSTRAP_SERVERS=localhost:9092
-KAFKA_TOPIC=social_media_stream
+## Limitations and responsible use
 
-# MongoDB Configuration
-MONGODB_URI=mongodb://localhost:27017
-MONGODB_DATABASE=digital_footprint_db
-```
+- Social-media collection must comply with each platform's terms, applicable law and privacy expectations.
+- Scrapers can break when platform layouts or access rules change.
+- LLM-generated insights should be reviewed rather than treated as verified facts.
+- Sentiment and engagement analysis can reflect sampling and model bias.
 
-⚠️ Do NOT commit .env to GitHub
+## Future improvements
+
+- Add automated tests for collectors, consumers and analysis functions
+- Add data-quality checks and deduplication metrics
+- Add scheduled collection and monitoring
+- Add an architecture diagram and sample dataset
+- Add exportable insight reports
